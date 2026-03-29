@@ -35,13 +35,7 @@ movies_dict =  pickle.load(open('movies_dict.pkl','rb'))          # loading movi
 movies = pd.DataFrame(movies_dict)
 
 # similarity file
-#similarity= pickle.load(open('similarity.pkl','rb'))          # loading movies list and opeingin it in read binary
-from sklearn.feature_extraction.text import CountVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
-
-cv = CountVectorizer(max_features=5000, stop_words='english')
-vector = cv.fit_transform(movies['tags']).toarray()
-similarity = cosine_similarity(vector)
+similarity= pickle.load(open('similarity.pkl','rb'))          # loading movies list and opeingin it in read binary
 
 st.title("Movies Recomender System")
 
